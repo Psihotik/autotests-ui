@@ -28,6 +28,8 @@ def initialize_browser_state(playwright: Playwright):
         password=settings.test_user.password  # Используем settings.test_user.password
     )
     registration_page.click_button_registration()
+    page.wait_for_timeout(500)
+
 
     context.storage_state(path=settings.browser_state_file)  # Используем settings.browser_state_file
     browser.close()
